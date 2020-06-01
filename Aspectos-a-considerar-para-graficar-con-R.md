@@ -20,11 +20,15 @@ La misma aplicación podría correr en varios servidores, cada servidor podría 
 # 4. Aplicación
 
 Tuvimos problemas para instalar el paquete readr, el problema estaba resuelto en github. Pero la de github requiere gemas recientes, por lo que consideramos mejor orden:
-* Instalar paquete R en adJ
+* Instalar paquete R en adJ:
+```sh
+doas pkg_add R
+```
 * Desde el directorio de aplicación ejecutar R e instalar de gitub readr primero y después shiny y otras librerías.
+```R
 install.packages("devtools")
 devtools::install_github("readr")
-
+```
 
 # 5. Bibliografía
 
