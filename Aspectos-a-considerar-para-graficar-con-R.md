@@ -1,22 +1,30 @@
-1. R
+# 1. R
 
 En R se llama librería a un directorio donde se ponene paquetes para R (ver R-Admin)
 
 En R el espacio de trabajo es el directorio desde el cual se inicia R.  Ese directorio será el que le de contexto a R pues allí se almacenan: .RData con los datos de la sesión y .Rhistory con el historial de ordenes.  La motivación es un directorio por análisis, donde digamos se almacene un objeto x cuyo significado es claro en el contexto del análisis que se hace (ver [R-Intro]).
 
-2. Gema rinruby
+El porte de R a OpenBSD es relativamente reciente (5.8), pero hemos experimentado pocas fallas y en tales casos hemos encontrado una comunidad de usuarios activa, que las había reportado y solucionado con anteriorad.
+
+# 2. Gema rinruby
 
 Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio principal de la aplicación.
 
-3. shiny
+# 3. shiny
 
-En el video [shiny-tutotorila] hacía el minuto 88 se ve el diagrama siguiente que representa el modelo de ejecución planeado para shiny:
+En el video [shiny-tutotorila] hacía el minuto 88 se ve un diagrama que representa el modelo de ejecución planeado para shiny:
 
-La misma aplicación podría correr en varios servidores, cada servidor podría correr diversas instancias de R con la aplicación shiny.  Una instancia de R con la aplicación shiny podría atender a varios usuarios.
+La misma aplicación podría correr en varios servidores, cada servidor podría correr diversas instancias de R con la aplicación shiny.  Una instancia de R con la aplicación shiny podría atender a varios usuarios (se escalaría a una instancia más de R con aplicación cuando empiece a responder lentamente, y se escalaría a otro servidor cuando las instancias de R agoten recursos de un servidor).
 
 
+# 4. Aplicación
 
-4. Aplicación
+Tuvimos problemas para instalar el paquete readr, el problema estaba resuelto en github. Pero la de github requiere gemas recientes, por lo que consideramos mejor orden:
+* Instalar paquete R en adJ
+* Desde el directorio de aplicación ejecutar R e instalar de gitub readr primero y después shiny y otras librerías.
+install.packages("devtools")
+devtools::install_github("readr")
+
 
 
 
