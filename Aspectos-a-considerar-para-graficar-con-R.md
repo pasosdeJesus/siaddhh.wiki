@@ -26,9 +26,8 @@ install.packages("devtools")
 devtools::install_github("readr")
 
 
+# 5. Bibliografía
 
-
-
-[R-Admin] 
-[R-Intro] https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
-[shiny-tutorial]
+* [R-Admin] R Installation and Administration. https://cran.r-project.org/doc/manuals/r-release/R-admin.html
+* [R-Intro] An Introduction to R. https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
+* [shiny-tutorial] Learn Shiny. https://shiny.rstudio.com/tutorial/
