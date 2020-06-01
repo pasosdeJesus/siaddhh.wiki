@@ -4,7 +4,7 @@ En R se llama librería a un directorio donde se ponene paquetes para R (ver R-A
 
 En R el espacio de trabajo es el directorio desde el cual se inicia R.  Ese directorio será el que le de contexto a R pues allí se almacenan: .RData con los datos de la sesión y .Rhistory con el historial de ordenes.  La motivación es un directorio por análisis, donde digamos se almacene un objeto x cuyo significado es claro en el contexto del análisis que se hace (ver [R-Intro]).
 
-El porte de R a OpenBSD es relativamente reciente (5.8), pero hemos experimentado pocas fallas y en tales casos hemos encontrado una comunidad de usuarios activa, que las había reportado y solucionado con anteriorad.
+El porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), pero hemos experimentado pocas fallas (2) y en tales casos hemos encontrado una comunidad de usuarios activa, que las había reportado y solucionado con anteriorad. Una con readr y otra con later.  
 
 # 2. Gema rinruby
 
@@ -27,16 +27,33 @@ https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click )
 
 # 4. Aplicación
 
+Tuvimos problemas con later porque sus fuentes dependen de una mala definición de 
 Tuvimos problemas para instalar el paquete readr, el problema estaba resuelto en github. Pero la de github requiere gemas recientes, por lo que consideramos mejor orden:
 * Instalar paquete R en adJ:
 ```sh
 doas pkg_add R
 ```
-* Desde el directorio de aplicación ejecutar R e instalar de gitub readr primero y después shiny y otras librerías.
+* Ejecutar R y permitir que cree directorio `~/R/...` para almacenar librerías
+* Instalar paquete later de R, pero el modificado para OpenBSD mientras se acepta/mejora parche para oficial:
+```sh
+git clone git@github.com:vtamara/later
+R CMD INSTALL later
+```
+* Desde el directorio de aplicación ejecutar R e instalar devtools:
 ```R
 install.packages("devtools")
+```
+* Instalar de github paquete `readr`.
+```R
 devtools::install_github("readr")
 ```
+* Instalar shiny y otros paquetes
+```R
+install.packages("shiny")
+```
+* Como la aplicación shiny detiene a R, este a su vez detiene a rinruby y a la aplicación, por lo que se ha experimentado con éxito iniciar R y la aplicación shiny desde un proceso bifurcado con fork.
+* La aplicación shiny empieza a escuchar en el servidor en un puerto que se especifique.
+* 
 
 # 5. Bibliografía
 
