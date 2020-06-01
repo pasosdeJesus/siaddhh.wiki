@@ -45,7 +45,7 @@ install.packages("devtools")
 ```
 * Instalar de github paquete `readr`.
 ```R
-devtools::install_github("readr")
+devtools::install_github("tidyverse/readr")
 ```
 * Instalar shiny y otros paquetes
 ```R
