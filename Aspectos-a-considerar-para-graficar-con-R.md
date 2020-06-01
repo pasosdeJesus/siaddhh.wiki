@@ -21,8 +21,8 @@ En el video [shiny-tutotorila] hacía el minuto 88 se ve un diagrama que represe
 Se escalaría a una instancia más de R con aplicación cuando empiece a responder lentamente, y se escalaría a otro servidor cuando las instancias de R agoten recursos de un servidor.  En cuanto a implementación, al momento de este escrito, la gente de Rstudio parece que soporta hasta tener varias instancias de R en mismo servidor (i.e escalar aplicaciones sobre múltiples procesos R) con el producto comercial RStudio Connect, que daría más posibilidades que shiniyapps.io (incluyendo procesos de R persistentes para lograr tiempos de carga más rápido) según https://rstudio.com/products/shiny/shiny-server/.  No hay soporte para shiny-server fuera de Linux.
 La implementación de shiny-server (https://github.com/rstudio/shiny-server/), inicia desde un ejecutable del sistema una aplicación node.js sobre express que por cada cliente inicia una instancia de R.  Dedica líneas a mantener bitácoras que puedan dar cuenta del uso de memoria y recursos del servidor. 
 
-A la hora de ejecución notamos que shiny detiene el proceso R en el que corre por completo hasta que se cierra la aplicación.   Sería posible cerrar la aplicación con un botón, por ejemplo:
-https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click
+A la hora de ejecución notamos que shiny detiene el proceso R en el que corre por completo hasta que se cierra la aplicación en particular con Control-C desde el servidor o desde la aplicación shiny con stopApp() (como se indica en
+https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click )
 
 
 # 4. Aplicación
