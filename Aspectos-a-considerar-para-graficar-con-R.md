@@ -10,6 +10,12 @@ Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio
 
 3. shiny
 
+En el video [shiny-tutotorila] hacía el minuto 88 se ve el diagrama siguiente que representa el modelo de ejecución planeado para shiny:
+
+La misma aplicación podría correr en varios servidores, cada servidor podría correr diversas instancias de R con la aplicación shiny.  Una instancia de R con la aplicación shiny podría atender a varios usuarios.
+
+
+
 4. Aplicación
 
 
@@ -17,3 +23,4 @@ Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio
 
 [R-Admin] 
 [R-Intro] https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
+[shiny-tutorial]
