@@ -47,7 +47,7 @@ Tuvimos problemas para instalar el paquete `readr`, el problema estaba resuelto 
 ```sh
 doas pkg_add R
 ```
-* Desde el directorio de aplicación ejecutar `R` e instalar el paquete `devtools`, confirmar el uso de una librería en directorio personal y puede ser en el directorio por omisión. Hemos usado con éxito el repositorio que mantiene la Icesi en Cali.  La sesión luce así:
+* Desde el directorio de aplicación ejecutar `R` e instalar el paquete `knitr`, confirmar el uso de una librería en directorio personal y puede ser en el directorio por omisión. Hemos usado con éxito el repositorio que mantiene la Icesi en Cali.  La sesión luce así:
 ```R
 $ R
 ...
@@ -66,13 +66,18 @@ Secure CRAN mirrors
 ...
 Selection: 18
 ...
+* DONE (knitr)
+
+The downloaded source packages are in
+        ‘/tmp/Rtmpr09eRC/downloaded_packages’
+> q()
+Save workspace image? [y/n/c]: y
 ```
-* Instalar paquete `later` de R, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para oficial (ver https://github.com/r-lib/later/pull/121 ):
-```
-> devtools::install_github("tidyverse/readr")
-```
-O alternativamente si prefiere detallar el proceso de compilación:
+* Instalar paquete `later` de R, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para oficial (ver https://github.com/r-lib/later/pull/121 ). Sería más fácil instalarlo con el paquete `devtools` 
+pero ese depende de `later` así que debe hacerse más manualmente:
 ```sh
+mkdir -p comp/R
+cd comp/R
 git clone git@github.com:vtamara/later
 R CMD INSTALL later
 ```
