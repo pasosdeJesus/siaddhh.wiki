@@ -10,34 +10,25 @@ El porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), pero hemo
 
 Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio principal de la aplicación.
 Sólo con incluirla en Gemfile cuando la aplicación Rails inicie, iniciará una instancia de R.
-Shiny bloquea a R y bloquearía el proceso Ruby que haya usado rinruby.  
-
-Es posible usar fork, pero antes debe asegurarse de detener la instancia de R que arranca junto con rails, con:
-```
-::R.quit
-```
-E iniciar una nueva sesión dentro del proceso bifurcado con:
-```
-miR = RinRuby.new
-miR.eval "codigo R...."
-```
 
 # 3. shiny
 
-En el video [shiny-tutotorila] hacía el minuto 88 se ve un diagrama que representa el modelo de ejecución planeado para shiny:
+Al lado del cliente usa jquery y bootstrap 3 (lamentamos que no use bootstrap 4 ni Javascript modular reciente). 
+
+Es loable que puede atender diversas conexiones simultanamente y que planea una esquema de escalamiento masivo, según el video [shiny-tutotorila] hacía el minuto 88, donde se representa el modelo de ejecución planeado para shiny:
 
 * La misma aplicación podría correr en varios servidores, 
 * cada servidor podría correr diversas instancias de R con la aplicación shiny.  
 * Una instancia de R con la aplicación shiny podría atender a varios usuarios
 
-Se escalaría a una instancia más de R con aplicación cuando empiece a responder lentamente, y se escalaría a otro servidor cuando las instancias de R agoten recursos de un servidor.  En cuanto a implementación, al momento de este escrito, la gente de Rstudio parece que soporta hasta tener varias instancias de R en mismo servidor (i.e escalar aplicaciones sobre múltiples procesos R) con el producto comercial RStudio Connect, que daría más posibilidades que shiniyapps.io (incluyendo procesos de R persistentes para lograr tiempos de carga más rápido) según https://rstudio.com/products/shiny/shiny-server/.  No hay soporte para shiny-server fuera de Linux.
-La implementación de shiny-server (https://github.com/rstudio/shiny-server/), inicia desde un ejecutable del sistema una aplicación node.js sobre express que por cada cliente inicia una instancia de R.  Dedica líneas a mantener bitácoras que puedan dar cuenta del uso de memoria y recursos del servidor. 
+Se escalaría a una instancia más de R con aplicación cuando empiece a responder lentamente, y se escalaría a otro servidor cuando las instancias de R agoten recursos de un servidor.  En cuanto a implementación, al momento de este escrito, la gente de Rstudio parece que soporta hasta tener varias instancias de R en mismo servidor (i.e escalar aplicaciones sobre múltiples procesos R) con el producto comercial RStudio Connect, que daría más posibilidades que shiniyapps.io (incluyendo procesos de R persistentes para lograr tiempos de carga más rápido) según https://rstudio.com/products/shiny/shiny-server/, aunque no hay soporte para shiny-server fuera de Linux.
+La implementación de shiny-server (https://github.com/rstudio/shiny-server/), inicia desde un ejecutable del sistema una aplicación node.js sobre express que por cada cliente inicia una instancia de R.  Dedica buenas líneas a mantener bitácoras que puedan dar cuenta del uso de memoria y recursos del servidor. 
 
 A la hora de ejecución notamos que shiny bloquea al proceso R en el que corre por completo hasta que se cierra la aplicación, en particular con Control-C, desde el servidor, o, desde la aplicación shiny con stopApp() (como se indica en
 https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click )
 
 
-# 4. Aplicación
+# 4. Aplicación rails que correo una apliación shiny/R con rinruby
 
 Tuvimos problemas con el paquete `later` porque sus fuentes dependen de un mal uso de CXX11STD y CXX17STD, ver <https://github.com/r-lib/later/pull/121>
 
@@ -73,15 +64,14 @@ The downloaded source packages are in
 > q()
 Save workspace image? [y/n/c]: y
 ```
-* Instalar paquete `later` de R, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para oficial (ver https://github.com/r-lib/later/pull/121 ). Sería más fácil instalarlo con el paquete `devtools` 
-pero ese depende de `later` así que debe hacerse más manualmente:
+* Instalar en R paquete `later`, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para versión oficial (ver https://github.com/r-lib/later/pull/121 ). Sería más fácil instalarlo con el paquete `devtools`  pero ese depende de `later` así que debe hacerse manualmente:
 ```sh
 mkdir -p ~/comp/R
 cd ~/comp/R
 git clone -b fix-cxx17 git@github.com:vtamara/later
 R CMD INSTALL later
 ```
-* Volver al directorio de la aplicación e instalar devtools y de github paquete `readr`.
+* Volver al directorio de la aplicación e instalar `devtools` y de github paquete reciente `readr`.
 ```R
 install.packages("devtools")
 devtools::install_github("tidyverse/readr")
@@ -90,9 +80,19 @@ devtools::install_github("tidyverse/readr")
 ```R
 install.packages("shiny")
 ```
-* Como la aplicación shiny detiene a R, este a su vez detiene a rinruby y a la aplicación, por lo que se ha experimentado con éxito iniciar R y la aplicación shiny desde un proceso bifurcado con fork.
+* Como una aplicación `shiny` bloquea a R mientras se ejcuta, este a su vez bloquea a `rinruby` y a la aplicación rails.  Se ha experimentado con éxito iniciar R y la aplicación shiny desde un proceso bifurcado con `fork`
+* Sin embargo hemos notado que al agregar `rinruby` en el Gemfile de una aplicación rails, al iniciar la aplicación rails, automaticamente se inicia una instancia de R, que es la que se usará cuando se ejecute ::R.eval (bloqueando aplicación rails si se usa shiny).  Inculso tuvimos problema de bloqueo usando  RinRuby.new.eval.
+* Lo que nos ha funcionado es detener el proceso R (no se logró con kill), pero desde la aplicación rails con:
+```
+::R.quit
+```
+e iniciar una nueva sesión dentro del proceso bifurcado con:
+```
+miR = RinRuby.new
+miR.eval "codigo R...."
+```
 * La aplicación shiny empieza a escuchar en el servidor en un puerto que se especifique.
-* 
+
 
 # 5. Bibliografía
 
