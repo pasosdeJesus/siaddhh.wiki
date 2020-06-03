@@ -38,12 +38,12 @@ Tuvimos problemas para instalar el paquete `readr`, el problema estaba resuelto 
 ```sh
 doas pkg_add R
 ```
-* Desde el directorio de aplicación ejecutar `R` e instalar el paquete `knitr`, confirmar el uso de una librería en directorio personal y puede ser en el directorio por omisión. Hemos usado con éxito el repositorio que mantiene la Icesi en Cali.  La sesión luce así:
+* Desde el directorio de aplicación ejecutar `R` e instalar los paquetes `knitr`, `Rcpp`, `rlang`, `BH` confirmar el uso de una librería en directorio personal y puede ser en el directorio por omisión. Hemos usado con éxito el repositorio que mantiene la Icesi en Cali.  La sesión luce así:
 ```R
 $ R
 ...
-> install.packages("devtools")
-Warning in install.packages("devtools") :
+> install.packages(c('knitr', 'Rcpp', 'rlang', 'BH'))
+Warning in install.packages(c('knitr', 'Rcpp', 'rlang', 'BH')) :
   'lib = "/usr/local/lib/R/library"' is not writable
 Would you like to use a personal library instead? (yes/No/cancel) yes
 Would you like to create a personal library
