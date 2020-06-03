@@ -14,8 +14,9 @@ Sólo con incluirla en Gemfile cuando la aplicación Rails inicie, iniciará una
 # 3. shiny
 
 Al lado del cliente usa jquery y bootstrap 3 (lamentamos que no use bootstrap 4 ni Javascript modular reciente). 
+Para comunicación entre cliente y servidor usa websockets.
 
-Es loable que puede atender diversas conexiones simultanamente y que planea una esquema de escalamiento masivo, según el video [shiny-tutotorila] hacía el minuto 88, donde se representa el modelo de ejecución planeado para shiny:
+Es loable que puede atender diversas conexiones simultanamente y que planea una esquema de escalamiento masivo, según el video [shiny-tutotrial] hacía el minuto 88, donde se representa el modelo de ejecución planeado para shiny:
 
 * La misma aplicación podría correr en varios servidores, 
 * cada servidor podría correr diversas instancias de R con la aplicación shiny.  
