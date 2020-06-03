@@ -94,7 +94,40 @@ miR.eval "codigo R...."
 * La aplicación shiny empieza a escuchar en el servidor en un puerto que se especifique.
 
 
-# 5. Bibliografía
+# 5. Proxy para servir websockets
+
+shiny emplea websockets, si llega a ubicarse en un servidor detras de un cortafuegos y requiere por ejemplo proxy puede emplearse nginx que soporta proxy para websocket.  
+
+Suponiendo que en el servidor corre sin cifrado, en el proxy podría correr cifrado con una configuración como esta:
+```
+    map $http_upgrade $connection_upgrade {
+            default upgrade;
+            '' close;
+    }
+
+    upstream websocket {
+            server 192.168.77.78:2902;
+    }
+
+    server {
+            server_name defensor.info;
+            listen 2902 ssl;
+            ssl_certificate /etc/ssl/defensor-cadena.info.crt;
+            ssl_certificate_key /etc/ssl/private/defensor.info.key;
+            error_log logs/d2902-error.log;
+            location "/" {
+                    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                    proxy_pass http://websocket;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade $http_upgrade;
+                    proxy_set_header Connection $connection_upgrade;
+                    proxy_set_header Host $host;
+            }
+    }
+```
+
+
+# 6. Bibliografía
 
 * [R-Admin] R Installation and Administration. https://cran.r-project.org/doc/manuals/r-release/R-admin.html
 * [R-Intro] An Introduction to R. https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
