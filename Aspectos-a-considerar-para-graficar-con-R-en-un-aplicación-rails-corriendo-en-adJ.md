@@ -47,15 +47,34 @@ Tuvimos problemas para instalar el paquete `readr`, el problema estaba resuelto 
 ```sh
 doas pkg_add R
 ```
-* Ejecutar R y permitir que cree directorio `~/R/...` para almacenar librerías
-* Instalar paquete later de R, pero el modificado para OpenBSD mientras se acepta/mejora parche para oficial:
+* Desde el directorio de aplicación ejecutar `R` e instalar el paquete `devtools`, confirmar el uso de una librería en directorio personal y puede ser en el directorio por omisión. Hemos usado con éxito el repositorio que mantiene la Icesi en Cali.  La sesión luce así:
+```R
+$ R
+...
+> install.packages("devtools")
+Warning in install.packages("devtools") :
+  'lib = "/usr/local/lib/R/library"' is not writable
+Would you like to use a personal library instead? (yes/No/cancel) yes
+Would you like to create a personal library
+‘~/R/x86_64-unknown-openbsd6.6-library/3.6’
+to install packages into? (yes/No/cancel) yes
+--- Please select a CRAN mirror for use in this session ---
+Secure CRAN mirrors
+ 1: 0-Cloud [https]  
+...
+18: Colombia (Cali) [https]
+...
+Selection: 18
+...
+```
+* Instalar paquete `later` de R, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para oficial (ver https://github.com/r-lib/later/pull/121 ):
+```
+> devtools::install_github("tidyverse/readr")
+```
+O alternativamente si prefiere detallar el proceso de compilación:
 ```sh
 git clone git@github.com:vtamara/later
 R CMD INSTALL later
-```
-* Desde el directorio de aplicación ejecutar R e instalar devtools:
-```R
-install.packages("devtools")
 ```
 * Instalar de github paquete `readr`.
 ```R
