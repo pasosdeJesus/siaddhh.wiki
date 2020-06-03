@@ -1,6 +1,6 @@
 # 1. R
 
-En R se llama librería a un directorio donde se ponene paquetes para R (ver R-Admin)
+En R se llama librería a un directorio donde se ponene paquetes para R (ver [R-Admin])
 
 En R el espacio de trabajo es el directorio desde el cual se inicia R.  Ese directorio será el que le de contexto a R pues allí se almacenan: .RData con los datos de la sesión y .Rhistory con el historial de ordenes.  La motivación es un directorio por análisis, donde digamos se almacene un objeto x cuyo significado es claro en el contexto del análisis que se hace (ver [R-Intro]).
 
@@ -9,6 +9,18 @@ El porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), pero hemo
 # 2. Gema rinruby
 
 Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio principal de la aplicación.
+Sólo con incluirla en Gemfile cuando la aplicación Rails inicie, iniciará una instancia de R.
+Shiny bloquea a R y bloquearía el proceso Ruby que haya usado rinruby.  
+
+Es posible usar fork, pero antes debe asegurarse de detener la instancia de R que arranca junto con rails, con:
+```
+::R.quit
+```
+E iniciar una nueva sesión dentro del proceso bifurcado con:
+```
+miR = RinRuby.new
+miR.eval "codigo R...."
+```
 
 # 3. shiny
 
