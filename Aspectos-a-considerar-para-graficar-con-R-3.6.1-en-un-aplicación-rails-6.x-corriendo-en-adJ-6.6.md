@@ -28,7 +28,7 @@ A la hora de ejecución notamos que shiny bloquea al proceso R en el que corre p
 https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click )
 
 
-# 4. Aplicación rails que correo una apliación shiny/R con rinruby
+# 4. Aplicación rails que corre una apliación shiny/R con rinruby
 
 Tuvimos problemas con el paquete `later` porque sus fuentes dependen de un mal uso de CXX11STD y CXX17STD, ver <https://github.com/r-lib/later/pull/121>
 
