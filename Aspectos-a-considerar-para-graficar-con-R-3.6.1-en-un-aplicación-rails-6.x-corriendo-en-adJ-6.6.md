@@ -96,9 +96,9 @@ miR.eval "codigo R...."
 
 # 5. Proxy para servir websockets
 
-shiny emplea websockets, si llega a ubicarse en un servidor detras de un cortafuegos y requiere por ejemplo proxy puede emplearse nginx que soporta proxy para websocket.  
+shiny emplea websockets para mantener una comunicación fluida entre cliente y servidor. Como se explica en  [nginx-ws] por ser un protocolo que puede operar sobre HTTP pero con una actualización, puede requerir un proxy para websocket si el servidor está detras de un cortafuegos.
 
-Suponiendo que en el servidor corre sin cifrado, en el proxy podría correr cifrado con una configuración como esta:
+Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el caso de una conexión en el servidor sin cifrar, pero cifrada en el proxy/cortafuegos:
 ```
     map $http_upgrade $connection_upgrade {
             default upgrade;
@@ -132,3 +132,5 @@ Suponiendo que en el servidor corre sin cifrado, en el proxy podría correr cifr
 * [R-Admin] R Installation and Administration. https://cran.r-project.org/doc/manuals/r-release/R-admin.html
 * [R-Intro] An Introduction to R. https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
 * [shiny-tutorial] Learn Shiny. https://shiny.rstudio.com/tutorial/
+* [nginx-ws] https://www.nginx.com/blog/websocket-nginx/
+* [nginx-wss] https://www.serverlab.ca/tutorials/linux/web-servers-linux/how-to-proxy-wss-websockets-with-nginx/
