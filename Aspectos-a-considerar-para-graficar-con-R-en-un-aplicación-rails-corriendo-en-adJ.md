@@ -76,8 +76,8 @@ Save workspace image? [y/n/c]: y
 * Instalar paquete `later` de R, pero el modificado para OpenBSD/adJ mientras se acepta/mejora parche para oficial (ver https://github.com/r-lib/later/pull/121 ). Sería más fácil instalarlo con el paquete `devtools` 
 pero ese depende de `later` así que debe hacerse más manualmente:
 ```sh
-mkdir -p comp/R
-cd comp/R
+mkdir -p ~/comp/R
+cd ~/comp/R
 git clone git@github.com:vtamara/later
 R CMD INSTALL later
 ```
