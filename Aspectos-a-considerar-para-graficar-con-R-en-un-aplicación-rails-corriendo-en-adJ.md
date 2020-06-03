@@ -78,7 +78,7 @@ pero ese depende de `later` así que debe hacerse más manualmente:
 ```sh
 mkdir -p ~/comp/R
 cd ~/comp/R
-git clone git@github.com:vtamara/later
+git clone -b fix-cxx17 git@github.com:vtamara/later
 R CMD INSTALL later
 ```
 * Instalar de github paquete `readr`.
