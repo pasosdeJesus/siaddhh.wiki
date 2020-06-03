@@ -81,11 +81,12 @@ cd ~/comp/R
 git clone -b fix-cxx17 git@github.com:vtamara/later
 R CMD INSTALL later
 ```
-* Instalar de github paquete `readr`.
+* Volver al directorio de la aplicación e instalar devtools y de github paquete `readr`.
 ```R
+install.packages("devtools")
 devtools::install_github("tidyverse/readr")
 ```
-* Instalar shiny y otros paquetes
+* Instalar `shiny` y otros paquetes
 ```R
 install.packages("shiny")
 ```
