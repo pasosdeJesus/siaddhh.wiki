@@ -41,7 +41,7 @@ https://stackoverflow.com/questions/32529215/close-a-shiny-app-on-a-click )
 
 Tuvimos problemas con el paquete `later` porque sus fuentes dependen de un mal uso de CXX11STD y CXX17STD, ver <https://github.com/r-lib/later/pull/121>
 
-Tuvimos problemas para instalar el paquete `readr`, el problema estaba resuelto en github. Pero la de github requiere gemas recientes, por lo que consideramos mejor orden:
+Tuvimos problemas para instalar el paquete `readr`, el problema estaba resuelto en github. Pero la de github requiere gemas recientes, así que en adJ 6.6 consideramos mejor orden para preparar un ambiente usable:
 
 * Instalar paquete R en adJ:
 ```sh
