@@ -133,6 +133,9 @@ Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el cas
 
 * R y sus librerías son muy hetereogeneas, por la diversidad de personas involucradas, pero la información queda muy diseminada, aunque más o menos bien documentadas.
 * shiny después de algunos minutos de actividad se pone gris y bloquea. Solo recargando continua
+* shiny usa bootstrap 3 y jquery aunque las aplicaciones de Pasos de Jesús usan bootstrap 4 y buscamos transito a librerías más recientes de Javascript que aprovechen el sistema de módulos.
+* El control para selección múltiple de shiny no es estándar y sólo puede manejarse con flechas y borrando.
+
 
 # 7. Bibliografía
 
