@@ -128,7 +128,13 @@ Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el cas
 ```
 
 
-# 6. Bibliografía
+
+# 6. Dificultades
+
+* R y sus librerías son muy hetereogeneas, por la diversidad de personas involucradas, pero la información queda muy diseminada, aunque más o menos bien documentadas.
+* shiny después de algunos minutos de actividad se pone gris y bloquea. Solo recargando continua
+
+# 7. Bibliografía
 
 * [R-Admin] R Installation and Administration. https://cran.r-project.org/doc/manuals/r-release/R-admin.html
 * [R-Intro] An Introduction to R. https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Introduction-and-preliminaries
