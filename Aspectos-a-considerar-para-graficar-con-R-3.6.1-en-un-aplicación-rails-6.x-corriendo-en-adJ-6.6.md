@@ -9,7 +9,7 @@ El porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), pero hemo
 # 2. Gema rinruby
 
 Cuando se usa desde una aplicación en rails, inicia R desde el mismo directorio principal de la aplicación.
-Sólo con incluirla en Gemfile cuando la aplicación Rails inicie, iniciará una instancia de R.
+Sólo con incluirla en Gemfile cuando la aplicación Rails inicie, iniciará una instancia de R, que puede usarse con `::R.eval`.
 
 # 3. shiny
 
