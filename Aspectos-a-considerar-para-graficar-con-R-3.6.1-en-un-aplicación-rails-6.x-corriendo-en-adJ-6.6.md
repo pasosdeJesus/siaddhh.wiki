@@ -136,6 +136,7 @@ Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el cas
 * shiny usa bootstrap 3 y jquery aunque las aplicaciones de Pasos de Jesús usan bootstrap 4 y buscamos transito a librerías más recientes de Javascript que aprovechen el sistema de módulos de Javascript.
 * El control para selección múltiple de shiny no es estándar y sólo puede manejarse con flechas y borrando.
 * Aunque hemos encontrado un mecanismo para poder sincronizar la ejecución de la aplicación shiny con la de rails, nos ha requerido introducir una tabla para mantener el número del último proceso iniciado y no volverlo a inciar de no requerirse.  Eso busca evitar ataques de denegación de servicio que intenten abrir muchas veces la gráfica, pero hemos notado que no es muy robusto, y en ocasiones no se detiene el proceso R cuando se detiene la aplicación rails, que hemos observado es especialmente frecuente en sitios de producción con unicorn y nginx.
+* También hemos notado que en ocasiones el proceso en R se detiene o al menos no responde a la aplicación shiny. Aún nos falta poder detectar esta situación para que el usuario pueda ver la gráfica.
 
 
 
