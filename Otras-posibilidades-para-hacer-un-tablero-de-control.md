@@ -1,6 +1,6 @@
 Quisieramos mecanismos alternos a R y shiny para lograr un tablero de control como el que estamos teniendo al momento de este escrito.
 
-#1. Gráficos
+# 1. Gráficos
 
 * En general hemos tenido bastante inconveniente tratando de usar paquetes con webpack, tanto con d3 como con plotly.
 * Lo más sencillo ha sido emplear CDNs con las librerías y limitar al html.erb y un JS en public lo necesario (es decir ni webpack, ni sprockets).
@@ -8,7 +8,7 @@ Quisieramos mecanismos alternos a R y shiny para lograr un tablero de control co
 * Con chartjs vemos buena calidad en gráficos con hover que muestra valor de cada punto, que sólo habíamos visto listo en plotly.  Pero sigue faltand escalar mejor cuando son muchos puntos, no sobreponer títulos y muchos detalles finos ya resueltos por plotly. 
 
 
-#2. Reactividad
+# 2. Reactividad
 
 * Con chartjs encontramos un demo que usa update para cambiar la gráfica como respuesta a botónes.
 * Existe vue-chartjs que tal vez podría permitir más https://vue-chartjs.org/
