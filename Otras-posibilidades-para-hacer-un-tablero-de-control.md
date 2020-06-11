@@ -1,8 +1,9 @@
 Quisieramos mecanismos alternos a R y shiny para lograr un tablero de control como el que estamos teniendo al momento de este escrito.
 
-* En general hemos tenido bastante inconveniente tratando de usar paquetes con webpack.
+* En general hemos tenido bastante inconveniente tratando de usar paquetes con webpack, tanto con d3 como con plotly.
 * Lo más sencillo ha sido emplear CDNs con las librerías y limitar al html.erb y un JS en public lo necesario (es decir ni webpack, ni sprockets).
-* Con plotly.js pudimos ver, con relativa facilidad, la serie de tiempo por sexo que se hizo en R. Hemos encontrado gráficas de muy buena calidad, con ayudas emergentes, menú con posibilidades de descargar, zoom y hasta posibilidad de editar en chart-studio.   Pero no hay mucha opción de reaccionar a eventos, existe react-plotly pero no hay mucha documentación y parece que su desarrollo se detuvo en noviembre de 2019 (tal vez para no facilitar crear competencia para su producto dash ?)
+* Con plotly.js pudimos ver, con relativa facilidad, la serie de tiempo por sexo que se hizo en R. Hemos encontrado gráficas de muy buena calidad, con ayudas emergentes, menú con posibilidades de descargar, zoom y hasta posibilidad de editar en chart-studio.  Muy buena documentación centralizada con ejemplos. Pero no hay mucha opción de reaccionar a eventos, existe react-plotly pero no hay mucha documentación y parece que su desarrollo se detuvo en noviembre de 2019 (tal vez para no facilitar crear competencia para su producto dash ?)
 
-* Con chartjs 
+* Con chartjs vemos buena calidad en gráficos con hover que muestra valor de cada punto, que sólo habíamos visto listo en plotly.  
+
 * Con vue.js hemos encontrado https://vue-chartjs.org/
