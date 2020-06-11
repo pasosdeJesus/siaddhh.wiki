@@ -14,3 +14,4 @@ Quisieramos mecanismos alternos a R y shiny para lograr un tablero de control co
 * Existe vue-chartjs que tal vez podría permitir más https://vue-chartjs.org/
 * Encontramos documentacíon de una función update https://plotly.com/javascript/plotlyjs-function-reference/#plotlyupdate para plotly con demos, por ejemplo: https://codepen.io/plotly/pen/PKGrem .  Seguramente sería suficiente para responder a botones y cuadros de selección cambiantes.
 * Existe react-plotly pero no hay mucha documentación y parece que su desarrollo se detuvo en noviembre de 2019 (tal vez para no facilitar crear competencia para su producto dash ?)
+* Vemos que existe vue-plotly https://www.npmjs.com/package/vue-plotly aunque no se le ve mucha actividad.
