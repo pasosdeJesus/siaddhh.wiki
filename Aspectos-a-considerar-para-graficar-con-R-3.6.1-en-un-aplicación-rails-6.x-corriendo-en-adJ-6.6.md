@@ -139,7 +139,7 @@ Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el cas
 * También hemos notado que en ocasiones el proceso en R se detiene o al menos no responde a la aplicación shiny. Aún nos falta poder detectar esta situación para que el usuario pueda ver la gráfica.  En ocasiones presenta un pantallazo como el siguiente:
 
 ![Erorr esporádico en aplicación shiny](https://user-images.githubusercontent.com/701221/86108033-48ec8480-ba88-11ea-87ff-23f809b5ae22.png)
-
+* Resolver en el paquete later el problema de su mal uso de los estándares C++11 y C++17 ha sido más dificil de lo imaginado, ver <https://github.com/r-lib/later/pull/121>
 
 
 # 7. Bibliografía
