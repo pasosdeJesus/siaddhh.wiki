@@ -77,6 +77,10 @@ R CMD INSTALL later
 install.packages("devtools")
 devtools::install_github("tidyverse/readr")
 ```
+Si `readr` en su versión más reciente presenta problemas, puede intentar:
+```
+devtools::install_github("tidyverse/readr@ec0d898992359389dce5e565e2591463baf18adc")
+```
 * Instalar `shiny` y otros paquetes
 ```R
 install.packages("shiny")
