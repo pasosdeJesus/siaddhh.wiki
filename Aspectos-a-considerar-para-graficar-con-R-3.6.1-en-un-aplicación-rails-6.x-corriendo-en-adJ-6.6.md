@@ -72,7 +72,7 @@ cd ~/comp/R
 git clone -b fix-cxx17 git@github.com:vtamara/later
 R CMD INSTALL later
 ```
-* Volver al directorio de la aplicación e instalar `devtools` y de github paquete reciente `readr`.
+* Volver al directorio de la aplicación, instalar el paquete `libgit2` con `doas pkg_add libgit2` y desde R instalar `devtools` y de github un paquete reciente `readr`.
 ```R
 install.packages("devtools")
 devtools::install_github("tidyverse/readr")
