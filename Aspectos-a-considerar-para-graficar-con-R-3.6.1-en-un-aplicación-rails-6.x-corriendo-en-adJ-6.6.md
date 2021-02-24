@@ -4,7 +4,7 @@ En R se llama librería a un directorio donde se ponene paquetes para R (ver [R-
 
 En R el espacio de trabajo es el directorio desde el cual se inicia R.  Ese directorio será el que le de contexto a R pues allí se almacenan: .RData con los datos de la sesión y .Rhistory con el historial de ordenes.  La motivación es un directorio por análisis, donde digamos se almacene un objeto x cuyo significado es claro en el contexto del análisis que se hace (ver [R-Intro]).
 
-El porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), pero hemos experimentado pocas fallas (2) y en tales casos hemos encontrado una comunidad de usuarios más bien activa, que las había reportado y solucionado con anteriorad. Una con `readr` y otra con `later`.    
+Aunque el porte de R a OpenBSD es relativamente reciente (desde OpenBSD 5.8), hemos experimentado pocas fallas (Una con `readr` y otra con `later`) y en tales casos hemos encontrado una comunidad de usuarios de OpenBSD más bien activa, que las había reportado y solucionado con anteriorad.
 
 # 2. Gema rinruby
 
@@ -143,7 +143,7 @@ Nginx podría usarse, adaptando ejemplos de [nginx-ws] y [nginx-wss] para el cas
 * También hemos notado que en ocasiones el proceso en R se detiene o al menos no responde a la aplicación shiny. Aún nos falta poder detectar esta situación para que el usuario pueda ver la gráfica.  En ocasiones presenta un pantallazo como el siguiente:
 
 ![Erorr esporádico en aplicación shiny](https://user-images.githubusercontent.com/701221/86108033-48ec8480-ba88-11ea-87ff-23f809b5ae22.png)
-* Resolver en el paquete later el problema de su mal uso de los estándares C++11 y C++17 ha sido más dificil de lo imaginado, ver <https://github.com/r-lib/later/pull/121>
+* Resolver en el paquete later el problema de su mal uso de los estándares C++11 y C++17 ha sido complejo en cuanto a interacción con sus desarrolladores, ver <https://github.com/r-lib/later/pull/121>
 
 
 # 7. Bibliografía
