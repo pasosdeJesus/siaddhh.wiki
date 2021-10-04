@@ -86,8 +86,8 @@ devtools::install_github("tidyverse/readr@ec0d898992359389dce5e565e2591463baf18a
 install.packages("shiny")
 ```
 * Como una aplicación `shiny` bloquea a R mientras se ejecuta, este a su vez bloquea a `rinruby` y a la aplicación rails.  Se ha experimentado con éxito iniciar R y la aplicación shiny desde un proceso bifurcado con `fork`
-* Sin embargo hemos notado que al agregar `rinruby` en el Gemfile de una aplicación rails, al iniciar la aplicación rails, automaticamente se inicia una instancia de R, que es la que se usará cuando se ejecute ::R.eval (bloqueando aplicación rails si se usa shiny).  Inculso tuvimos problema de bloqueo usando  RinRuby.new.eval.
-* Lo que nos ha funcionado es detener el proceso R (no se logró con kill), pero desde la aplicación rails con:
+* Sin embargo hemos notado que al agregar `rinruby` en el Gemfile de una aplicación rails, al iniciar la aplicación rails, automaticamente se inicia una instancia de R, que es la que se usará cuando se ejecute `::R.eval` (bloqueando aplicación rails si se usa shiny).  Inculso tuvimos problema de bloqueo usando  `RinRuby.new.eval`.
+* Lo que nos ha funcionado es detener el proceso R (no se logró con `kill`), pero desde la aplicación rails con:
 ```
 ::R.quit
 ```
